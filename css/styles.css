@@ -254,13 +254,16 @@ button:focus-visible {
   left: calc(50% - 225px);
   width: 450px;
   height: 762px;
-  z-index: 2;
+  z-index: 1;
+  overflow: hidden;
+  background: #f9f0e0 url("../assets/images/hero-poster.jpg") center top / cover no-repeat;
 }
 
 #hero-video-box video {
   width: 100%;
-  height: auto;
+  height: 100%;
   object-fit: cover;
+  object-position: center top;
   display: block;
 }
 
