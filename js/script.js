@@ -7,6 +7,21 @@
 
   const W = window.WEDDING_DATA || {};
 
+  function playHeroVideo() {
+    const heroVideo = document.getElementById("hero-video");
+    if (!heroVideo) return;
+    heroVideo.defaultMuted = true;
+    heroVideo.muted = true;
+    heroVideo.playsInline = true;
+    heroVideo.setAttribute("muted", "");
+    heroVideo.setAttribute("playsinline", "");
+    heroVideo.setAttribute("webkit-playsinline", "");
+    const p = heroVideo.play();
+    if (p && p.catch) {
+      p.catch(() => {});
+    }
+  }
+
   /* ------------------------------------------------------------------------
      1. Apply Editable Wedding Data (js/wedding-data.js)
      ------------------------------------------------------------------------ */
@@ -42,25 +57,37 @@
       if (dateEl && W.wedding.dateLabel) {
         dateEl.textContent = W.wedding.dateLabel;
       }
+
+      if (W.couple && W.couple.groom && W.couple.bride && W.wedding.dateLabel) {
+        const titlePrefix = W.wedding.eventTitle || "Save the Date";
+        document.title = `${W.couple.groom} & ${W.couple.bride} — ${titlePrefix} | ${W.wedding.dateLabel}`;
+      }
     }
 
     if (W.media) {
       const overlayImg = document.getElementById("weiImg");
-      if (overlayImg && W.media.overlayImage) overlayImg.src = W.media.overlayImage;
+      if (overlayImg && W.media.overlayImage && overlayImg.getAttribute("src") !== W.media.overlayImage) {
+        overlayImg.setAttribute("src", W.media.overlayImage);
+      }
 
       const sealVideo = document.getElementById("weiVideo");
-      if (sealVideo && W.media.sealVideo) sealVideo.src = W.media.sealVideo;
+      if (sealVideo && W.media.sealVideo && sealVideo.getAttribute("src") !== W.media.sealVideo) {
+        sealVideo.setAttribute("src", W.media.sealVideo);
+      }
 
       const heroSource = document.getElementById("hero-video-source");
       const heroVideo = document.getElementById("hero-video");
       if (heroSource && heroVideo && W.media.heroVideo) {
-        heroSource.src = W.media.heroVideo;
-        heroVideo.load();
+        if (heroSource.getAttribute("src") !== W.media.heroVideo) {
+          heroSource.setAttribute("src", W.media.heroVideo);
+          heroVideo.load();
+        }
+        playHeroVideo();
       }
 
       const audioEl = document.getElementById("weiAudio");
-      if (audioEl && W.media.audio) {
-        audioEl.src = W.media.audio;
+      if (audioEl && W.media.audio && audioEl.getAttribute("src") !== W.media.audio) {
+        audioEl.setAttribute("src", W.media.audio);
       }
     }
   }
@@ -98,10 +125,13 @@
       if (video.dataset.endedSeq) return;
       video.dataset.endedSeq = "1";
 
+      playHeroVideo();
+
       videoWrap.classList.remove("wei-video-in");
       videoWrap.classList.add("wei-video-out");
       setTimeout(() => {
         videoWrap.style.display = "none";
+        video.pause();
       }, 1200);
 
       audioBtn.style.visibility = "visible";
@@ -113,6 +143,8 @@
       if (e && e.type === "touchend") e.preventDefault();
       if (opened) return;
       opened = true;
+
+      playHeroVideo();
 
       const tapWrap = document.getElementById("weiTapWrap");
       if (tapWrap) tapWrap.style.opacity = "0";
@@ -185,7 +217,7 @@
     const eventDate =
       W.wedding && W.wedding.dateISO
         ? new Date(W.wedding.dateISO)
-        : new Date(2027, 6, 30, 0, 0, 0);
+        : new Date(2027, 7, 14, 0, 0, 0);
 
     const elDays = document.getElementById("days");
     const elHours = document.getElementById("hours");
@@ -296,10 +328,35 @@
   }
 
   /* ------------------------------------------------------------------------
+     5. Keep Hero Background Video Playing on Mobile Browsers
+     ------------------------------------------------------------------------ */
+  function initHeroVideoPlayback() {
+    const heroVideo = document.getElementById("hero-video");
+    if (!heroVideo) return;
+
+    playHeroVideo();
+
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden && heroVideo.paused) {
+        playHeroVideo();
+      }
+    });
+
+    const resumeOnTouch = () => {
+      if (heroVideo.paused) {
+        playHeroVideo();
+      }
+    };
+    window.addEventListener("touchstart", resumeOnTouch, { passive: true });
+    window.addEventListener("scroll", resumeOnTouch, { passive: true });
+  }
+
+  /* ------------------------------------------------------------------------
      Initialize on DOMContentLoaded
      ------------------------------------------------------------------------ */
   function init() {
     applyWeddingData();
+    initHeroVideoPlayback();
     initEnvelopeIntro();
     initCountdown();
     initScrollAnimations();
