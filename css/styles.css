@@ -365,15 +365,17 @@ button:focus-visible {
 }
 
 #scroll-label {
-  top: 528px;
+  top: 538px;
   left: calc(50% - 158px);
   width: 316px;
   text-align: center;
-  color: #a67d2b;
-  font-family: 'ImperialScript', Georgia, serif;
-  font-size: 32px;
-  font-weight: 300;
-  line-height: 1.1;
+  color: #8c6628;
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  line-height: 1.2;
 }
 
 #scroll-chevron {
@@ -540,12 +542,13 @@ button:focus-visible {
 }
 
 #countdown-heading {
-  margin: 0 0 18px;
+  margin: 0 0 22px;
   text-align: center;
-  color: #a67d2b;
-  font-family: 'ImperialScript', Georgia, serif;
-  font-size: 42px;
-  font-weight: 300;
+  color: #8a621c;
+  font-family: 'InvitationEditorial', 'Ovo', Georgia, serif;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
   line-height: 1.25;
 }
 
@@ -670,11 +673,12 @@ button:focus-visible {
 
 #closing-quote {
   margin: 0;
-  color: #a67d2b;
-  font-family: 'ImperialScript', Georgia, serif;
-  font-size: 43px;
-  font-weight: 300;
-  line-height: 1.15;
+  color: #8a621c;
+  font-family: 'InvitationEditorial', 'Ovo', Georgia, serif;
+  font-size: 27px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  line-height: 1.25;
 }
 
 .closing-divider {
@@ -713,8 +717,11 @@ button:focus-visible {
     font-size: 40px;
     margin-top: -30px;
   }
+  #countdown-heading {
+    font-size: 24px;
+  }
   #closing-quote {
-    font-size: 37px;
+    font-size: 23px;
   }
   #closing-date {
     font-size: 18px;
