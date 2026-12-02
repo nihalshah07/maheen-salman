@@ -11,8 +11,8 @@ window.WEDDING_DATA = {
 
   wedding: {
     eventTitle: "Save the Date",
-    dateLabel: "30th July 2027",
-    dateISO: "2027-07-30T00:00:00+05:30",
+    dateLabel: "14th August 2027",
+    dateISO: "2027-08-14T00:00:00+05:30",
     quote: "A little dua for our forever",
   },
 
